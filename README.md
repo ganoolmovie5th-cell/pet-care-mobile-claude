@@ -2,7 +2,7 @@
 
 Aplikasi mobile Pet Care Community untuk pemilik hewan peliharaan Indonesia. Browse dokter hewan, booking, kelola kesehatan pet, dan cari teman bermain.
 
-**Tech Stack:** React Native · Expo · TypeScript · React Navigation · Firebase · Xendit
+**Tech Stack:** React Native · Expo SDK 50 · TypeScript · React Navigation · Firebase · Xendit
 
 **Web Dashboard & Backend:** [pet-care-claude](https://github.com/ganoolmovie5th-cell/pet-care-claude)
 
@@ -26,7 +26,7 @@ cp .env.example .env
 npm start
 ```
 
-Scan QR code dengan Expo Go.
+Butuh development build, bukan Expo Go: proyek memakai `@react-native-firebase`, modul native yang tidak ada di Expo Go. Expo Go di iPhone juga hanya mendukung SDK terbaru (saat ini 58), sedangkan proyek ini masih SDK 50.
 
 ## Project Structure
 
