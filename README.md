@@ -60,3 +60,12 @@ npx tsc --noEmit
 ## License
 
 MIT
+
+## QA
+
+```bash
+./node_modules/.bin/tsc --noEmit
+npm run lint
+npm test
+npm run build
+```
