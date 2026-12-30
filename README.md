@@ -69,3 +69,9 @@ npm run lint
 npm test
 npm run build
 ```
+
+## Dependency notes
+
+- Navigation: `@react-navigation` v7 (native, native-stack, bottom-tabs) with `react-native-screens@4`. The SDK 50 expected `~3.29` is ignored via `expo.install.exclude`. Test the native build (`eas build` or dev client) on a real device before release. Expo Go SDK 50 bundles screens 3.x and will mismatch.
+- `overrides.image-size` is `^1.2.1`. Metro 0.80 needs the 1.x API (`image-size` 2.x breaks bundling with "getImageSize is not a function"). 1.x has no patch for the JXL/HEIF DoS advisory. Impact is build time only.
+- Verified: `tsc`, `eslint`, `jest` (101), `expo export` for Android and iOS.
