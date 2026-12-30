@@ -26,23 +26,28 @@ jest.mock(
 
 // The real module builds a NativeEventEmitter at import time, which throws
 // outside a native runtime and takes the whole suite down with it.
-jest.mock('@react-native-firebase/messaging', () => {
-  const messaging = () => ({
-    requestPermission: jest.fn(() => Promise.resolve(1)),
-    getToken: jest.fn(() => Promise.resolve('test-fcm-token')),
-    onMessage: jest.fn(() => jest.fn()),
-    onNotificationOpenedApp: jest.fn(() => jest.fn()),
-    getInitialNotification: jest.fn(() => Promise.resolve(null)),
-    deleteToken: jest.fn(() => Promise.resolve()),
-  });
-  messaging.AuthorizationStatus = { NOT_DETERMINED: -1, DENIED: 0, AUTHORIZED: 1, PROVISIONAL: 2 };
-  return { __esModule: true, default: messaging };
-});
+jest.mock('@react-native-firebase/messaging', () => ({
+  __esModule: true,
+  getMessaging: jest.fn(() => ({})),
+  requestPermission: jest.fn(() => Promise.resolve(1)),
+  getToken: jest.fn(() => Promise.resolve('test-fcm-token')),
+  onMessage: jest.fn(() => jest.fn()),
+  onNotificationOpenedApp: jest.fn(() => jest.fn()),
+  getInitialNotification: jest.fn(() => Promise.resolve(null)),
+  deleteToken: jest.fn(() => Promise.resolve()),
+  setBackgroundMessageHandler: jest.fn(),
+  AuthorizationStatus: { NOT_DETERMINED: -1, DENIED: 0, AUTHORIZED: 1, PROVISIONAL: 2 },
+}));
 
 // Mock Linking
 jest.mock('react-native/Libraries/Linking/Linking', () => ({
-  openURL: jest.fn(),
-  addEventListener: jest.fn(),
+  __esModule: true,
+  default: {
+    openURL: jest.fn(),
+    canOpenURL: jest.fn(() => Promise.resolve(true)),
+    getInitialURL: jest.fn(() => Promise.resolve(null)),
+    addEventListener: jest.fn(() => ({ remove: jest.fn() })),
+  },
 }));
 
 // Suppress console warnings in tests

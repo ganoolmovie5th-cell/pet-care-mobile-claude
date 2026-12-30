@@ -72,6 +72,10 @@ npm run build
 
 ## Dependency notes
 
-- Navigation: `@react-navigation` v7 (native, native-stack, bottom-tabs) with `react-native-screens@4`. The SDK 50 expected `~3.29` is ignored via `expo.install.exclude`. Test the native build (`eas build` or dev client) on a real device before release. Expo Go SDK 50 bundles screens 3.x and will mismatch.
-- `overrides.image-size` is `^1.2.1`. Metro 0.80 needs the 1.x API (`image-size` 2.x breaks bundling with "getImageSize is not a function"). 1.x has no patch for the JXL/HEIF DoS advisory. Impact is build time only.
-- Verified: `tsc`, `eslint`, `jest` (101), `expo export` for Android and iOS.
+- Expo SDK 58, React 19.3, RN 0.88, TypeScript 6, Jest 30 (`jest-expo` 58 + `@react-native/jest-preset`).
+- Navigation: `@react-navigation` v7 with `react-native-screens` ~4.31.
+- Push: `@react-native-firebase/messaging` v27 uses the modular API (`getMessaging`, `getToken`, ...). `src/services/notifications.ts` is ported.
+- `overrides`: `@react-native-firebase/app` uses the root `firebase` (it pins an older one with vulnerable firestore/grpc). `image-size` stays `^1.2.1` (Metro needs the 1.x API).
+- `splash` moved to the `expo-splash-screen` config plugin.
+- Not verified here: native builds (`eas build`) and a real device run. Firebase and Sentry config plugins are not added to `app.json`; add them when native Firebase and Sentry are wired.
+- Verified: `tsc`, `eslint`, `jest` (101), `expo-doctor` 20/20, `expo export` for Android and iOS.
