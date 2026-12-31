@@ -129,7 +129,7 @@ export default function VaccinationDashboardScreen({ route }: Props) {
                 Add vaccination records to track {schedule?.petName}&apos;s health
               </Text>
             </View>
-          ) : null
+          ) : undefined
         }
         style={styles.list}
       />

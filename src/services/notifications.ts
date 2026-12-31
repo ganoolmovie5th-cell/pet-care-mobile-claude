@@ -1,4 +1,11 @@
-import messaging from '@react-native-firebase/messaging';
+import {
+  getMessaging,
+  getToken,
+  onMessage as onFcmMessage,
+  requestPermission,
+  setBackgroundMessageHandler,
+  AuthorizationStatus,
+} from '@react-native-firebase/messaging';
 import { api } from './api';
 
 export interface UserNotification {
@@ -20,10 +27,10 @@ export interface NotificationsResponse {
 
 export const requestNotificationPermission = async (): Promise<boolean> => {
   try {
-    const permission = await messaging().requestPermission();
+    const permission = await requestPermission(getMessaging());
     return (
-      permission === messaging.AuthorizationStatus.AUTHORIZED ||
-      permission === messaging.AuthorizationStatus.PROVISIONAL
+      permission === AuthorizationStatus.AUTHORIZED ||
+      permission === AuthorizationStatus.PROVISIONAL
     );
   } catch (error) {
     console.error('Error requesting notification permission:', error);
@@ -36,7 +43,7 @@ export const getAndRegisterFCMToken = async (
   device: 'iOS' | 'Android',
 ): Promise<string> => {
   try {
-    const token = await messaging().getToken();
+    const token = await getToken(getMessaging());
     await api.post('/fcm/register-token', {
       userId,
       token,
@@ -75,7 +82,7 @@ export const setupFCMListeners = (
   onBackgroundMessage?: (notification: any) => void,
 ): (() => void) => {
   // Foreground message handler
-  const unsubscribeForeground = messaging().onMessage((remoteMessage) => {
+  const unsubscribeForeground = onFcmMessage(getMessaging(), (remoteMessage) => {
     if (remoteMessage.notification) {
       onMessage(remoteMessage);
     }
@@ -83,7 +90,7 @@ export const setupFCMListeners = (
 
   // Background message handler (optional)
   if (onBackgroundMessage) {
-    messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+    setBackgroundMessageHandler(getMessaging(), async (remoteMessage) => {
       onBackgroundMessage(remoteMessage);
     });
   }
